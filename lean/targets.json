@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120224-EE08-LimBayadReeveNegativeBlockGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 3$, let $P_d(t)$ be the slope polynomial of the higher-dimensional Reeve family, defined by\n$$\n(d-2)P_d(t)=\\binom{t+d-1}{d+1}-\\binom{t+1}{d+1}.\n$$\nLet $N_d$ be the length of the negative block, namely the number of strictly negative coefficients\n$$\nN_d=\\bigl|\\{k\\in\\mathbb{Z}_{\\ge 0}\\mid [t^k]P_d(t)<0\\}\\bigr|.\n$$\nDetermine its growth as $d$ increases. Show that\n$$\nN_d=\\tfrac12\\log d+O(1)\\qquad(d\\to\\infty).\n$$\nEquivalently, there is a real constant $C\\ge 0$ such that $\\left|N_d-\\tfrac12\\log d\\right|\\le C$ for every integer $d\\ge 3$.",
+          "title": "Growth of the negative block in Lim and Bayad’s Reeve slope polynomials",
+          "value": "This quantifies the one-switch law by giving the leading growth rate of the negative block and a dimension-independent additive error."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 3$，令 $P_d(t)$ 为高维 Reeve 单纯形族的斜率多项式，由下式定义\n$$\n(d-2)P_d(t)=\\binom{t+d-1}{d+1}-\\binom{t+1}{d+1}.\n$$\n令 $N_d$ 为负系数块的长度，即严格为负的系数个数\n$$\nN_d=\\bigl|\\{k\\in\\mathbb{Z}_{\\ge 0}\\mid [t^k]P_d(t)<0\\}\\bigr|.\n$$\n确定它随维数的增长。证明\n$$\nN_d=\\tfrac12\\log d+O(1)\\qquad(d\\to\\infty).\n$$\n等价地，存在实常数 $C\\ge 0$，使每个整数 $d\\ge 3$ 都满足 $\\left|N_d-\\tfrac12\\log d\\right|\\le C$。",
+          "title": "Lim 与 Bayad 的 Reeve 单纯形斜率多项式的负系数块增长",
+          "value": "这一增长律给出负系数块长度的首项及与维数无关的加性误差，量化了一次符号转换定律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dongkyu Lim",
+          "Abdelmejid Bayad"
+        ],
+        "locator": "arXiv:2612.01096v1, §5, p. 15, “determine the growth of the negative block”, for the slope P_d of equations (1.4)–(1.5), p. 2.",
+        "path": "README.md",
+        "prior_credit": "Lim and Bayad proved the one-switch law in Theorem 4.3 and unboundedness in Corollary 4.5. The cited TrureTuring archive credits its contributors with a formal proof of the half-logarithmic growth law.",
+        "revision": "6da45fcd70ca459d1819f01f756a2f34b022cd1a",
+        "sha256": "14ccbd7e9e410efe7b67ebd184bd0dcb8efb2edca30aefcc1b5221a131cefe6f"
+      },
+      "state": "preparing",
+      "target_digest": "e1664c9a1524ab9a798146c0629ad498ccf476b1b3c567cebc34551557dee967"
+    }
+  }
 }
