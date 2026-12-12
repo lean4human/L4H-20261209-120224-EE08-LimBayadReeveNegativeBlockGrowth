@@ -24,6 +24,30 @@
           "value": "这一增长律量化了 Reeve 单纯形族共同斜率多项式起始负系数块的长度。主项为维数自然对数的一半，且在每个至少为三的整数维数中，绝对误差至多为二。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension three is included with divisor one. Parity-forced zeros and any zero at the transition are omitted. Both odd and even dimensions are quantified together.",
+        "correspondence": {
+          "conclusion": "The negative block length differs from half the natural logarithm of dimension by at most one fixed nonnegative real constant in every allowed dimension.",
+          "correspondence": "The factorial product implements the binomial convention. The slope implements equation one point five. The support filter counts the initial negative block by the published sign transition. The single uniform error bound states the half-logarithmic answer.",
+          "definitions": "The slope is the difference of the two polynomial binomials in equation one point five divided by dimension minus two. The count is the cardinality of the support filtered by strictly negative coefficients.",
+          "hypotheses": "The dimension is an integer at least three. Both parities are allowed. Zero coefficients are omitted and the logarithm is natural.",
+          "reviewer": "site-review-62G4gPefyqL9DMOSRvX5KjlbrosaIQDFqsoYw3KklK8",
+          "scope": "The target addresses the middle question of the closing paragraph. Extending the sign law to broader simplex families and controlling finite-height residue terms to study the stabilization threshold are independently stated questions there.",
+          "source_statement": "The middle question of Section Five on printed page fifteen of Lim and Bayad’s first arXiv version is to determine how the negative block grows. It refers to the common slope given in Section One."
+        },
+        "dependencies": "The source fixes the slope in equations one point four and one point five, identifies the negative block in theorem four point three, and proves divergence in corollary four point five. The cited Blueprint gives the later growth estimate. The frozen target defines its objects using Mathlib.",
+        "domains": "Dimensions and coefficient indices are natural numbers. The allowed dimensions start at three. The polynomials, logarithms and bounds use real scalars.",
+        "evidence": {
+          "audit_sha256": "2d4f606ccdfe847136d4cc01c143ffd876dcf92b764bfac9e7c8d3537ab2d75e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e71bf636692af24755232cf127e7be0fcb1939373dc37738379a20b33333fee"
+        },
+        "nonvacuity": "Dimension three gives the classical Reeve tetrahedron with a negative linear slope coefficient. Dimension four has a negative quadratic slope coefficient. The common slope exists in each allowed dimension.",
+        "preparer": "site-publication-1fcf8809bb82d61c3bcaf38f0642757b2408ca46",
+        "reviewer": "site-review-62G4gPefyqL9DMOSRvX5KjlbrosaIQDFqsoYw3KklK8",
+        "source_sha256": "2f036b8b40dd64f9bbc1eef7c23c2785134a29d9d7160c82d14ec2055e36752f",
+        "target_digest": "e1664c9a1524ab9a798146c0629ad498ccf476b1b3c567cebc34551557dee967"
+      },
       "source": {
         "authors": [
           "Dongkyu Lim",
@@ -35,7 +59,7 @@
         "revision": "1fcf8809bb82d61c3bcaf38f0642757b2408ca46",
         "sha256": "2f036b8b40dd64f9bbc1eef7c23c2785134a29d9d7160c82d14ec2055e36752f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1664c9a1524ab9a798146c0629ad498ccf476b1b3c567cebc34551557dee967"
     }
   }

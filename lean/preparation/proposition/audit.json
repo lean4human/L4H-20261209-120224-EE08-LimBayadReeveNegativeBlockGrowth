@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At lower index zero the empty product and the reciprocal of zero factorial both equal one. The slope itself uses lower index at least four.",
+      "clause": "polynomial-binomial",
+      "conclusion": "The definition gives the falling factorial divided by the factorial, as required for both terms in the slope formula.",
+      "definitions": "Reversing the order of the finite product changes the ascending factors in Lean into the falling factors of the displayed binomial polynomial.",
+      "dependencies": "Mathlib supplies the real constant polynomial embedding, the indeterminate, factorial, and finite products.",
+      "hypotheses": "The inverse of the real factorial is well defined for every natural lower index, since the factorial is positive.",
+      "nonvacuity": "The polynomial definition applies to every real shift, including both shifts that occur at the first admissible dimension.",
+      "quantifiers": "The lower index is a natural number and the upper argument is the polynomial variable shifted by a real constant.",
+      "scope_and_credit": "The frozen assumptions fix the polynomial convention used in the two binomial terms in equation one point five of Lim and Bayad.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension three is included with divisor one. Dimensions below three are outside the quantified proposition.",
+      "clause": "reeve-slope-and-dimension",
+      "conclusion": "Multiplying the Lean slope by the positive divisor recovers the first binomial polynomial minus the second in the displayed order.",
+      "definitions": "The two shifted binomial polynomials have lower index dimension plus one and upper arguments shifted by dimension minus one and by one, respectively.",
+      "dependencies": "The slope uses only the preceding polynomial binomial definition. The common-slope formula is equation one point five.",
+      "hypotheses": "In each allowed dimension the real divisor dimension minus two is positive, so the displayed identity uniquely determines the slope.",
+      "nonvacuity": "The family contains the classical Reeve tetrahedron, and the slope agrees with the height coefficient displayed in equation one point one for that case.",
+      "quantifiers": "The target quantifies over every natural dimension at least three, which gives exactly the stated integer dimensions and includes both parities.",
+      "scope_and_credit": "The paper derives this slope from its residue-class decomposition of the Reeve family. The frozen target concerns that common polynomial for each dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count includes degree zero in its implicit index domain and excludes it whenever its coefficient is zero. All coefficients beyond the degree vanish.",
+      "clause": "strict-negative-coefficient-count",
+      "conclusion": "The single negative-to-positive transition proved by Lim and Bayad identifies the count of all strict negatives with the length of the initial negative block.",
+      "definitions": "Polynomial coefficient lookup gives the coefficient of the corresponding power, and the filtered support cardinality gives the stated count.",
+      "dependencies": "The count uses the defined slope and Mathlib polynomial support, coefficient lookup, finite filtering and cardinality.",
+      "hypotheses": "Strict negativity excludes every zero coefficient, including those forced by parity and the possible additional zero at the transition.",
+      "nonvacuity": "The slope at dimension three has a strictly negative linear coefficient. The paper also gives a negative quadratic coefficient at dimension four.",
+      "quantifiers": "The set ranges over every nonnegative exponent for each allowed dimension, and the support contains every exponent with a strictly negative coefficient.",
+      "scope_and_credit": "Theorem four point three establishes the sign transition, and corollary four point five proves divergence of this count in both parities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any eventual bound on the integer dimensions extends to dimensions at least three by increasing it to cover the finitely many initial values.",
+      "clause": "growth-question-and-asymptotic",
+      "conclusion": "Bounding the absolute error by a constant gives the displayed half-logarithmic growth with a bounded additive remainder.",
+      "definitions": "The error subtracts half the natural logarithm of dimension from the real coercion of the strict negative coefficient count.",
+      "dependencies": "The target uses the slope count and the real natural logarithm. The separately cited uniform logarithmic estimate supplies a witness for the target.",
+      "hypotheses": "The dimension guard starts at three, so the real logarithm is applied to a positive dimension throughout the domain.",
+      "nonvacuity": "Both parity subsequences occur arbitrarily far out, and the leading term grows without bound along each subsequence.",
+      "quantifiers": "There exists one real error bound before the universal quantifier over dimensions, so the same error bound applies as dimension tends to infinity.",
+      "scope_and_credit": "The middle question in Section Five asks for the growth of the block. The fixed Trureturing Blueprint gives the explicit growth rate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality permits equality at the error bound and covers dimension three together with every larger dimension.",
+      "clause": "uniform-error-formulation",
+      "conclusion": "The Lean conclusion bounds the absolute deviation from one half of the logarithm by the stated constant, with the same inequality direction.",
+      "definitions": "The absolute value measures a real difference after casting the count and dimension to the reals. The logarithm is natural.",
+      "dependencies": "The formulation depends on the strict count and the real logarithm. The support-count identity and uniform logarithmic bound justify the proof candidate.",
+      "hypotheses": "The only dimension hypothesis is the lower bound of three, and the chosen error constant is required to be nonnegative.",
+      "nonvacuity": "The universal condition has actual inputs in both parities. The cited theorem supplies the concrete nonnegative witness two.",
+      "quantifiers": "A single nonnegative real constant is chosen, followed by a universal quantifier over all integer dimensions at least three.",
+      "scope_and_credit": "This is the frozen formulation of Lim and Bayad’s growth question. The explicit error bound of two is credited to the Trureturing contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e71bf636692af24755232cf127e7be0fcb1939373dc37738379a20b33333fee",
+  "repository": "lean4human/L4H-20261209-120224-EE08-LimBayadReeveNegativeBlockGrowth",
+  "reviewer_operation": "site-review-62G4gPefyqL9DMOSRvX5KjlbrosaIQDFqsoYw3KklK8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The external paper’s closing paragraph explicitly asks for the growth of the negative block in the common Reeve slope. Equation one point five fixes the polynomial in every dimension at least three, and theorem four point three makes the initial block length equal to the count of all strict negative coefficients. The number of negative coefficients tends to infinity by corollary four point five. The frozen text states the growth rate from the cited Trureturing solution and expresses it in Lean as a single bounded absolute error over all admissible dimensions. The two neighboring questions concern a broader family and a finite-height threshold, respectively, and each has its own wording in the paper.",
+  "source_digest": "2f036b8b40dd64f9bbc1eef7c23c2785134a29d9d7160c82d14ec2055e36752f",
+  "target_id": "proposition"
+}

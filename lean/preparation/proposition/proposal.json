@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The binomial expressions are polynomials, with $\\binom{x}{n}=\\prod_{i=0}^{n-1}(x-i)/n!$.",
+      "id": "polynomial-binomial",
+      "lean_fragment": "noncomputable def limBayadShiftedChoose (a : ℝ) (m : ℕ) : Polynomial ℝ :=\n  C ((m.factorial : ℝ)⁻¹) * ∏ i ∈ range m, (X + C (a - m + 1 + i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $d\\ge 3$, let $P_d(t)$ be the slope polynomial of the higher-dimensional Reeve family, defined by\n$$\n(d-2)P_d(t)=\\binom{t+d-1}{d+1}-\\binom{t+1}{d+1}.\n$$",
+      "id": "reeve-slope-and-dimension",
+      "lean_fragment": "noncomputable def limBayadReeveSlope (d : ℕ) : Polynomial ℝ :=\n  C ((d - 2 : ℝ)⁻¹) *\n    (limBayadShiftedChoose (d - 1 : ℝ) (d + 1) - limBayadShiftedChoose 1 (d + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N_d$ be the length of the negative block, namely the number of strictly negative coefficients\n$$\nN_d=\\bigl|\\{k\\in\\mathbb{Z}_{\\ge 0}\\mid [t^k]P_d(t)<0\\}\\bigr|.\n$$",
+      "id": "strict-negative-coefficient-count",
+      "lean_fragment": "noncomputable def limBayadNegativeCount (d : ℕ) : ℕ :=\n  ((limBayadReeveSlope d).support.filter fun k => (limBayadReeveSlope d).coeff k < 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine its growth as $d$ increases. Show that\n$$\nN_d=\\tfrac12\\log d+O(1)\\qquad(d\\to\\infty).\n$$",
+      "id": "growth-question-and-asymptotic",
+      "lean_fragment": "∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℕ, 3 ≤ d →\n    |(limBayadNegativeCount d : ℝ) - Real.log (d : ℝ) / 2| ≤ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, there is a real constant $C\\ge 0$ such that $\\left|N_d-\\tfrac12\\log d\\right|\\le C$ for every integer $d\\ge 3$.",
+      "id": "uniform-error-formulation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℕ, 3 ≤ d →\n    |(limBayadNegativeCount d : ℝ) - Real.log (d : ℝ) / 2| ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1fcf8809bb82d61c3bcaf38f0642757b2408ca46",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts every strictly negative coefficient of the common slope. It expresses the growth rate by requiring one nonnegative real constant to bound the absolute difference between that count and half the natural logarithm of the dimension in every integer dimension of at least three.",
+      "credit": "Dongkyu Lim and Abdelmejid Bayad posed the growth question after establishing the sign transition and divergence of the block length. The Trureturing contributors supplied a uniform absolute error bound of two. Their Blueprint acknowledges an earlier derivation of the growth rate from the sign result of Liu, Tao and Xin and the Stirling number mode estimates discussed by Kabluchko, Marynych and Sulzbach.",
+      "motivation": "Lim and Bayad show that the common slope of the higher-dimensional Reeve family has a single transition from negative to positive coefficients after zeros are omitted. The initial negative block grows without bound in both parities. They ask how quickly its length grows as the dimension increases.",
+      "statement": "For each integer $d\\ge 3$, let $P_d(t)$ be the slope polynomial of the higher-dimensional Reeve family, defined by\n$$\n(d-2)P_d(t)=\\binom{t+d-1}{d+1}-\\binom{t+1}{d+1}.\n$$\nLet $N_d$ be the length of the negative block, namely the number of strictly negative coefficients\n$$\nN_d=\\bigl|\\{k\\in\\mathbb{Z}_{\\ge 0}\\mid [t^k]P_d(t)<0\\}\\bigr|.\n$$\nDetermine its growth as $d$ increases. Show that\n$$\nN_d=\\tfrac12\\log d+O(1)\\qquad(d\\to\\infty).\n$$\nEquivalently, there is a real constant $C\\ge 0$ such that $\\left|N_d-\\tfrac12\\log d\\right|\\le C$ for every integer $d\\ge 3$.",
+      "title": "Growth of the negative block in Lim and Bayad’s Reeve slope polynomials"
+    },
+    "zh": {
+      "contribution": "形式化命题统计共同斜率多项式的全部严格负系数。对于每个至少为三的整数维数，负系数个数与维数自然对数的一半之差的绝对值，都由同一个非负实常数控制。",
+      "credit": "Dongkyu Lim 与 Abdelmejid Bayad 在证明符号转换和负系数块长度趋于无穷后提出了增长率问题。Trureturing 贡献者给出了绝对误差至多为二的一致界。其 Blueprint 也记载了利用 Liu、Tao 与 Xin 的符号结果以及 Kabluchko、Marynych 与 Sulzbach 讨论的第一类 Stirling 数众数估计得到增长率的早期推导。",
+      "motivation": "Lim 与 Bayad 证明，高维 Reeve 单纯形族的共同斜率多项式略去零系数后，从负到正恰有一次符号转换。奇维与偶维的起始负系数块长度均趋于无穷。他们进一步询问这一长度随维数增长的速率。",
+      "statement": "对每个整数 $d\\ge 3$，令 $P_d(t)$ 为高维 Reeve 单纯形族的斜率多项式，由下式定义\n$$\n(d-2)P_d(t)=\\binom{t+d-1}{d+1}-\\binom{t+1}{d+1}.\n$$\n令 $N_d$ 为负系数块的长度，即严格为负的系数个数\n$$\nN_d=\\bigl|\\{k\\in\\mathbb{Z}_{\\ge 0}\\mid [t^k]P_d(t)<0\\}\\bigr|.\n$$\n确定它随维数的增长。证明\n$$\nN_d=\\tfrac12\\log d+O(1)\\qquad(d\\to\\infty).\n$$\n等价地，存在实常数 $C\\ge 0$，使每个整数 $d\\ge 3$ 都满足 $\\left|N_d-\\tfrac12\\log d\\right|\\le C$。",
+      "title": "Lim 与 Bayad 的 Reeve 单纯形斜率多项式的负系数块增长"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120224-EE08-LimBayadReeveNegativeBlockGrowth",
+  "review_scope": {
+    "boundary_cases": "Dimension three is included with divisor one. Parity-forced zeros and any zero at the transition are omitted. Both odd and even dimensions are quantified together.",
+    "correspondence": {
+      "conclusion": "The negative block length differs from half the natural logarithm of dimension by at most one fixed nonnegative real constant in every allowed dimension.",
+      "correspondence": "The factorial product implements the binomial convention. The slope implements equation one point five. The support filter counts the initial negative block by the published sign transition. The single uniform error bound states the half-logarithmic answer.",
+      "definitions": "The slope is the difference of the two polynomial binomials in equation one point five divided by dimension minus two. The count is the cardinality of the support filtered by strictly negative coefficients.",
+      "hypotheses": "The dimension is an integer at least three. Both parities are allowed. Zero coefficients are omitted and the logarithm is natural.",
+      "reviewer": "site-review-62G4gPefyqL9DMOSRvX5KjlbrosaIQDFqsoYw3KklK8",
+      "scope": "The target addresses the middle question of the closing paragraph. Extending the sign law to broader simplex families and controlling finite-height residue terms to study the stabilization threshold are independently stated questions there.",
+      "source_statement": "The middle question of Section Five on printed page fifteen of Lim and Bayad’s first arXiv version is to determine how the negative block grows. It refers to the common slope given in Section One."
+    },
+    "dependencies": "The source fixes the slope in equations one point four and one point five, identifies the negative block in theorem four point three, and proves divergence in corollary four point five. The cited Blueprint gives the later growth estimate. The frozen target defines its objects using Mathlib.",
+    "domains": "Dimensions and coefficient indices are natural numbers. The allowed dimensions start at three. The polynomials, logarithms and bounds use real scalars.",
+    "nonvacuity": "Dimension three gives the classical Reeve tetrahedron with a negative linear slope coefficient. Dimension four has a negative quadratic slope coefficient. The common slope exists in each allowed dimension.",
+    "preparer": "site-publication-1fcf8809bb82d61c3bcaf38f0642757b2408ca46",
+    "reviewer": "site-review-62G4gPefyqL9DMOSRvX5KjlbrosaIQDFqsoYw3KklK8",
+    "source_sha256": "2f036b8b40dd64f9bbc1eef7c23c2785134a29d9d7160c82d14ec2055e36752f",
+    "target_digest": "e1664c9a1524ab9a798146c0629ad498ccf476b1b3c567cebc34551557dee967"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dongkyu Lim",
+      "Abdelmejid Bayad"
+    ],
+    "locator": "First arXiv version, Section Five, page fifteen. The middle question in the closing paragraph reads “determine the growth of the negative block”. Equations One dot Four and One dot Five on page two give the common Reeve slope.",
+    "path": "README.md",
+    "prior_credit": "Lim and Bayad proved the single sign transition and unboundedness of the negative block. The Trureturing contributors proved that the count of all strictly negative coefficients differs from half the natural logarithm of dimension by at most two in every integer dimension at least three, of either parity. The Blueprint credits the earlier sign result of Liu, Tao and Xin and the Stirling mode estimates of Kabluchko, Marynych and Sulzbach as ingredients of an earlier route to the growth rate.",
+    "revision": "1fcf8809bb82d61c3bcaf38f0642757b2408ca46",
+    "sha256": "2f036b8b40dd64f9bbc1eef7c23c2785134a29d9d7160c82d14ec2055e36752f"
+  },
+  "source_digest": "2f036b8b40dd64f9bbc1eef7c23c2785134a29d9d7160c82d14ec2055e36752f",
+  "sources": {
+    "README.md": {
+      "sha256": "2f036b8b40dd64f9bbc1eef7c23c2785134a29d9d7160c82d14ec2055e36752f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\n\nopen Finset Polynomial\nopen scoped BigOperators\n\n/-- The polynomial binomial coefficient with upper argument `X + a`. -/\nnoncomputable def limBayadShiftedChoose (a : ℝ) (m : ℕ) : Polynomial ℝ :=\n  C ((m.factorial : ℝ)⁻¹) * ∏ i ∈ range m, (X + C (a - m + 1 + i))\n\n/-- The slope polynomial `P_d` in Lim and Bayad's equation (1.5). -/\nnoncomputable def limBayadReeveSlope (d : ℕ) : Polynomial ℝ :=\n  C ((d - 2 : ℝ)⁻¹) *\n    (limBayadShiftedChoose (d - 1 : ℝ) (d + 1) - limBayadShiftedChoose 1 (d + 1))\n\n/-- The number of strictly negative coefficients of `P_d`. -/\nnoncomputable def limBayadNegativeCount (d : ℕ) : ℕ :=\n  ((limBayadReeveSlope d).support.filter fun k => (limBayadReeveSlope d).coeff k < 0).card\n\n/-- The negative-block length is one half of `log d` up to bounded error. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ d : ℕ, 3 ≤ d →\n    |(limBayadNegativeCount d : ℝ) - Real.log (d : ℝ) / 2| ≤ C\n",
+    "state": "preparing",
+    "target_digest": "e1664c9a1524ab9a798146c0629ad498ccf476b1b3c567cebc34551557dee967"
+  },
+  "target_id": "proposition"
+}
